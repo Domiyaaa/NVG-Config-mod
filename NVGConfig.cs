@@ -105,9 +105,6 @@ public class NightVision_Start_Patch
 public class NightVision_Update_Patch
 {
     // FieldRef delegates — compiled once at type load, zero per-call allocation
-    public static readonly AccessTools.FieldRef<NightVision, bool> NightVisActiveRef =
-        AccessTools.FieldRefAccess<NightVision, bool>("nightVisActive");
-
     public static readonly AccessTools.FieldRef<NightVision, Volume> PostProcessingRef =
         AccessTools.FieldRefAccess<NightVision, Volume>("postProcessing");
 
@@ -132,7 +129,7 @@ public class NightVision_Update_Patch
             return;
 
         NVGMode mode = NVGConfigPlugin.SelectedNVGMode.Value;
-        bool nightVisActive = NightVisActiveRef(__instance);
+        bool nightVisActive = PostProcessingRef(__instance).enabled;
 
         // Read custom values into locals — no repeated .Value calls below
         float cS = NVGConfigPlugin.CustomSaturation.Value;
